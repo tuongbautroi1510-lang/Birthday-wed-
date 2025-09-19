@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <title>Chúc mừng sinh nhật Tú Quin</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      overflow: hidden;
+      background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      flex-direction: column;
+      font-family: Arial, sans-serif;
+    }
+    #message {
+      font-size: 30px;
+      font-weight: bold;
+      color: #fff;
+      margin-top: 20px;
+      display: none;
+      animation: fadeIn 2s ease-in-out;
+    }
+    @keyframes fadeIn {
+      from {opacity: 0; transform: scale(0.8);}
+      to {opacity: 1; transform: scale(1);}
+    }
+    button {
+      padding: 12px 24px;
+      border: none;
+      border-radius: 12px;
+      background: #ff4081;
+      color: #fff;
+      font-size: 18px;
+      cursor: pointer;
+    }
+    canvas {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+    }
+  </style>
+</head>
+<body>
+  <button id="btn" onclick="showMessage()">🎁 Bấm vào đây 🎁</button>
+  <div id="message">🎉 Chúc mừng sinh nhật em bé Tú Quin 💖🎂🎈</div>
+  <canvas id="canvas"></canvas>
+
+  <script>
+    function showMessage() {
+      document.getElementById("btn").style.display = "none";
+      document.getElementById("message").style.display = "block";
+      startFireworks();
+    }
+
+    // Fireworks effect
+    const canvas = document.getElementById('canvas');
+    const ctx = canvas.getContext('2d');
+    let particles = [];
+
+    function resizeCanvas() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    }
+    window.addEventListener('resize', resizeCanvas);
+    resizeCanvas();
+
+    function random(min, max) {
+      return Math.random() * (max - min) + min;
+    }
+
+    function createFirework(x, y) {
+      const count = 100;
+      for (let i = 0; i < count; i++) {
+        particles.push({
+          x: x,
+          y: y,
+          angle: random(0, Math.PI * 2),
+          speed: random(2, 6),
+          radius: 2,
+          life: 100,
+          color: `hsl(${random(0,360)},100%,50%)`
+        });
+      }
+    }
+
+    function startFireworks() {
+      setInterval(() => {
+        createFirework(random(100, canvas.width-100), random(100, canvas.height/2));
+      }, 800);
+
+      animate();
+    }
+
+    function animate() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      particles.forEach((p, i) => {
+        p.x += Math.cos(p.angle) * p.speed;
+        p.y += Math.sin(p.angle) * p.speed;
+        p.life--;
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
+        ctx.fillStyle = p.color;
+        ctx.fill();
+        if (p.life <= 0) particles.splice(i, 1);
+      });
+      requestAnimationFrame(animate);
+    }
+  </script>
+</body>
+</html>
